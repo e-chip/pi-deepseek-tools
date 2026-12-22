@@ -335,7 +335,7 @@ export async function readLocalFile(
 const PDF_TYPE = Buffer.from("/Type");
 const PDF_PAGE = Buffer.from("/Page");
 
-function isPdfWhitespace(byte: number): boolean {
+function isPdfWhitespace(byte: number | undefined): boolean {
   return byte === 0x20 || byte === 0x0a || byte === 0x0d || byte === 0x09 || byte === 0x0c || byte === 0x00;
 }
 
@@ -406,10 +406,10 @@ function oggOpusDurationMs(bytes: Buffer): number | undefined {
   let offset = 0;
   while (offset + 27 <= bytes.length && bytes.subarray(offset, offset + 4).equals(OGGS)) {
     const value = bytes.readBigUInt64LE(offset + 6);
-    const segments = bytes[offset + 26];
+    const segments = bytes[offset + 26] ?? 0;
     if (offset + 27 + segments > bytes.length) break;
     let bodySize = 0;
-    for (let i = 0; i < segments; i++) bodySize += bytes[offset + 27 + i];
+    for (let i = 0; i < segments; i++) bodySize += bytes[offset + 27 + i] ?? 0;
     if (value !== MAX_GRANULE) granule = value;
     offset += 27 + segments + bodySize;
   }

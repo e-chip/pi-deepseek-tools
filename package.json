@@ -4,6 +4,12 @@
   "description": "Pi coding agent extension exposing DeepSeek web search, URL fetch, OCR, TTS and ASR tools",
   "type": "module",
   "main": "src/index.ts",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "license": "MIT",
   "author": "Egor Gorlin",
   "repository": {
@@ -21,6 +27,7 @@
   "files": [
     "src",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "pi": {
@@ -31,13 +38,5 @@
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
     "typebox": "*"
-  },
-  "peerDependenciesMeta": {
-    "@earendil-works/pi-coding-agent": {
-      "optional": true
-    },
-    "typebox": {
-      "optional": true
-    }
   }
 }
