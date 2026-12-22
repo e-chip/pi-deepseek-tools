@@ -283,7 +283,6 @@ export default function deepseekTools(pi: ExtensionAPI) {
     promptSnippet: "Search the web with DeepSeek Search API ($0.75 per 1000 successful requests)",
     promptGuidelines: [
       "Use deepseek_web_search only when current web information is needed; each successful call costs $0.75 per 1,000 requests and failed or empty searches are free. Do not repeat identical searches.",
-      "Use deepseek_read_url only to read a specific URL when its page content is needed; each successful call costs $0.75 per 1,000 requests.",
     ],
     parameters: searchParameters,
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
@@ -334,6 +333,9 @@ export default function deepseekTools(pi: ExtensionAPI) {
       "Output is returned inline up to 30000 chars; longer output is saved to a file and returned as its path plus a preview. Pass output_path to save the full Markdown to a chosen file. " +
       "Use only when you need the readable content of a specific URL.",
     promptSnippet: "Fetch a web page as Markdown with DeepSeek Fetch API ($0.75 per 1000 successful requests)",
+    promptGuidelines: [
+      "Use deepseek_read_url only to read a specific URL when its page content is needed; each successful call costs $0.75 per 1,000 requests.",
+    ],
     parameters: readUrlParameters,
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
       const url = validateFetchUrl(params.url);
@@ -378,8 +380,6 @@ export default function deepseekTools(pi: ExtensionAPI) {
     promptSnippet: "OCR a local document or image with DeepSeek OCR ($0.225 per 1000 pages)",
     promptGuidelines: [
       "Use deepseek_ocr only when the user asks to extract text from a document or image; it costs $0.225 per 1,000 pages.",
-      "Use deepseek_tts only when the user asks for audio or speech output; it costs $0.45 per 10,000 characters list price ($0.225 limited-time).",
-      "Use deepseek_asr only when the user asks to transcribe audio; it costs $0.116 per hour of audio list price ($0.058 limited-time).",
     ],
     parameters: ocrParameters,
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
@@ -434,6 +434,9 @@ export default function deepseekTools(pi: ExtensionAPI) {
       "Writes wav (default) or raw 16-bit mono PCM at 24 kHz to output_path or a timestamped file under /tmp/deepseek-tools/. " +
       "Use only when the user asks for audio or speech output.",
     promptSnippet: "Convert text to speech with DeepSeek TTS ($0.45 per 10000 chars list)",
+    promptGuidelines: [
+      "Use deepseek_tts only when the user asks for audio or speech output; it costs $0.45 per 10,000 characters list price ($0.225 limited-time).",
+    ],
     parameters: ttsParameters,
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
       if (!params.text.trim()) throw new Error("text must not be empty");
@@ -495,6 +498,9 @@ export default function deepseekTools(pi: ExtensionAPI) {
       "Limits: 16-bit PCM WAV or Ogg Opus, max 8 MiB, max 120 seconds; the language is detected automatically. " +
       "Use only when audio transcription is requested.",
     promptSnippet: "Transcribe local audio with DeepSeek ASR ($0.116 per hour list)",
+    promptGuidelines: [
+      "Use deepseek_asr only when the user asks to transcribe audio; it costs $0.116 per hour of audio list price ($0.058 limited-time).",
+    ],
     parameters: asrParameters,
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
       const file = await readLocalFile(ctx, params.path, LIMITS.asr.maxFileBytes, "ASR");
