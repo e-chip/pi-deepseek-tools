@@ -78,6 +78,23 @@ These tools call the standalone APIs directly, so each successful call is billed
 - `deepseek_ocr` checks the PDF page count from explicit `/Type /Page` dictionaries before upload when the PDF is not using compressed object streams.
 - `deepseek_asr` pre-checks the 8 MiB size limit and, when the container can be parsed, the 120 s duration limit for WAV and Ogg Opus files.
 
+## Development
+
+Requires Node.js >= 22.19 (tests use native TypeScript type stripping and the built-in `node:test` runner).
+
+```bash
+npm install
+npm test
+```
+
+The test suite is offline and deterministic: it stubs `globalThis.fetch` and uses synthetic in-memory WAV, Ogg Opus, and PDF fixtures. It imports the real modules from `src/`, covering client helpers, transport error mapping, tool registration, and tool execution. Tests and `devDependencies` are local only; the published package still contains just `src/`, `README.md`, `CHANGELOG.md`, and `LICENSE`.
+
+Live API checks are opt-in and spend credits (two requests). They read the DeepSeek key from `DEEPSEEK_API_KEY` or `~/.pi/agent/auth.json`:
+
+```bash
+DEEPSEEK_LIVE_TESTS=1 node --test tests/live.test.ts
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

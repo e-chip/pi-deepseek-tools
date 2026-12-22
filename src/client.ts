@@ -43,13 +43,14 @@ export interface RequestOptions {
 }
 
 export class DeepSeekError extends Error {
-  constructor(
-    message: string,
-    readonly status?: number,
-    readonly code?: string,
-  ) {
+  readonly status?: number;
+  readonly code?: string;
+
+  constructor(message: string, status?: number, code?: string) {
     super(message);
     this.name = "DeepSeekError";
+    this.status = status;
+    this.code = code;
   }
 }
 
