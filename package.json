@@ -1,0 +1,43 @@
+{
+  "name": "pi-deepseek-tools",
+  "version": "0.1.0",
+  "description": "Pi coding agent extension exposing DeepSeek web search, URL fetch, OCR, TTS and ASR tools",
+  "type": "module",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "author": "Egor Gorlin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/e-chip/pi-deepseek-tools"
+  },
+  "homepage": "https://github.com/e-chip/pi-deepseek-tools#readme",
+  "bugs": {
+    "url": "https://github.com/e-chip/pi-deepseek-tools/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension"
+  ],
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "typebox": {
+      "optional": true
+    }
+  }
+}
